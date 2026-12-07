@@ -44,7 +44,8 @@ The schema lives in `src/db/schema.ts` and mirrors `src/lib/catalog/types.ts`: `
 
 1. Create a Neon project and copy its pooled connection string into `DATABASE_URL` in `.env.local` (see `.env.example`).
 2. Apply the migrations: `npm run db:migrate`.
-3. After changing `schema.ts`, create a new migration with `npm run db:generate`, review the SQL in `src/db/migrations/`, then migrate. Browse data with `npm run db:studio`.
+3. Load the sample catalogue into the database with `npm run db:seed`. It upserts by id, so it is safe to re-run, and it never deletes rows.
+4. After changing `schema.ts`, create a new migration with `npm run db:generate`, review the SQL in `src/db/migrations/`, then migrate. Browse data with `npm run db:studio`.
 
 Use `getDb()` from `src/db` in server code only. The site still reads the local sample data in `src/lib/catalog`; switching it to the database (and seeding it) is a separate step. Prices are `NUMERIC(12,2)` and come back from Drizzle as strings, and timestamps are `timestamptz`, so convert them when mapping rows to the TypeScript types.
 
