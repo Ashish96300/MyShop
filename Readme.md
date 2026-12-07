@@ -38,6 +38,16 @@ images: [{ id: "img-paper-cup-1", productId: "p-cup-paper", imageUrl: "myshop/pa
 
 Set `variantId` to show an image only for one variant. Products without an image (or with a public ID while the cloud name is unset) keep the "Product photo to be added" placeholder. Uploads from an admin page, which need `CLOUDINARY_API_SECRET` on the server only, are not part of this change.
 
+## Database (Neon PostgreSQL + Drizzle)
+
+The schema lives in `src/db/schema.ts` and mirrors `src/lib/catalog/types.ts`: `categories` (optional parent), `attribute_definitions`, `products`, `product_variants` and `product_images`. Variant and product `attributes` are JSONB (GIN-indexed); product images may point at a variant only of the same product.
+
+1. Create a Neon project and copy its pooled connection string into `DATABASE_URL` in `.env.local` (see `.env.example`).
+2. Apply the migrations: `npm run db:migrate`.
+3. After changing `schema.ts`, create a new migration with `npm run db:generate`, review the SQL in `src/db/migrations/`, then migrate. Browse data with `npm run db:studio`.
+
+Use `getDb()` from `src/db` in server code only. The site still reads the local sample data in `src/lib/catalog`; switching it to the database (and seeding it) is a separate step. Prices are `NUMERIC(12,2)` and come back from Drizzle as strings, and timestamps are `timestamptz`, so convert them when mapping rows to the TypeScript types.
+
 ## Catalogue model
 
 - `Category` owns an ordered set of `AttributeDefinition` records. Each definition states its type, options, unit, whether it is filterable and required, and whether it belongs to a product or a sellable variant.
