@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowLeft, Image as ImageIcon, MessageCircle } from "lucide-react";
-import type { Product, ProductVariant } from "@/lib/catalog/types";
-import { getCategoryById } from "@/lib/catalog/categories";
+import type { Category, Product, ProductVariant } from "@/lib/catalog/types";
 import { getProductEnquiryUrl } from "@/lib/business";
 import { cloudinaryImageProps } from "@/lib/cloudinary";
 import { PriceDisplay } from "./price-display";
@@ -13,8 +12,7 @@ const DETAIL_IMAGE_WIDTHS = [480, 720, 960];
 const DETAIL_IMAGE_SIZES = "(max-width: 620px) 100vw, 520px";
 import { VariantPicker } from "./catalogue-explorer";
 
-export function ProductDetail({ product }: { product: Product }) {
-  const category = getCategoryById(product.categoryId);
+export function ProductDetail({ product, category }: { product: Product; category?: Category }) {
   const variants = product.variants.filter((item) => item.isActive);
   const [selectedId, setSelectedId] = useState(variants[0]?.id ?? "");
   const selected = useMemo(() => variants.find((item) => item.id === selectedId) ?? variants[0], [selectedId, variants]);

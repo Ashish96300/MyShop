@@ -99,6 +99,8 @@ export const products = pgTable(
     availability: availabilityEnum("availability").notNull().default("on_request"),
     status: publicationStatusEnum("status").notNull().default("draft"),
     isDemo: boolean("is_demo").notNull().default(false),
+    // Listing order (e.g. the home page shows the first few); lower comes first.
+    displayOrder: integer("display_order").notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -126,6 +128,8 @@ export const productVariants = pgTable(
     retailPrice: numeric("retail_price", { precision: 12, scale: 2 }),
     currency: text("currency").notNull().default("INR"),
     isActive: boolean("is_active").notNull().default(true),
+    // Order within a product; the first variant is the default selection.
+    displayOrder: integer("display_order").notNull().default(0),
   },
   (table) => [
     // Lets product_images reference (variant, product) so an image can never point at another product's variant.

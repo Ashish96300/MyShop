@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { categories, getCategoryById } from "@/lib/catalog/categories";
 import { filterProducts, getFilterableAttributes, parseFiltersFromSearchParams, serializeFiltersToSearchParams, clearFilter } from "@/lib/catalog/filtering";
-import type { ActiveFilters, AttributeDefinition, FilterSelection, Product, ProductVariant } from "@/lib/catalog/types";
+import type { ActiveFilters, AttributeDefinition, Category, FilterSelection, Product, ProductVariant } from "@/lib/catalog/types";
 import { ProductCard } from "./product-card";
 import { formatPrice } from "./price-display";
 
-export function CatalogueExplorer({ products, categoryId }: { products: Product[]; categoryId?: string }) {
-  const category = categoryId ? getCategoryById(categoryId) : undefined;
+/** `category` selects a category page (filters shown); `categories` feeds the category tabs on the all-products view. Both come from the server. */
+export function CatalogueExplorer({ products, category, categories = [] }: { products: Product[]; category?: Category; categories?: Category[] }) {
   const availableCategories = categories.filter((item) => item.isActive);
   const scopedProducts = category ? products.filter((item) => item.categoryId === category.id) : products;
   const [filters, setFilters] = useState<ActiveFilters>({});
@@ -84,7 +83,7 @@ export function VariantPicker({ variants, selectedId, onSelect }: { variants: Pr
   return <label className="variant-picker"><span>Pack & size</span><select value={selectedId} onChange={(event) => { const selected = variants.find((item) => item.id === event.target.value); if (selected) onSelect(selected); }}>{variants.map((item) => <option key={item.id} value={item.id}>{item.name}{item.retailPrice === undefined ? " · Ask for price" : ` · ${formatPrice(item.retailPrice, item.currency)}`}</option>)}</select></label>;
 }
 
-export function ActiveFilterPills({ category, filters, onClear }: { category: NonNullable<ReturnType<typeof getCategoryById>>; filters: ActiveFilters; onClear: (key: string) => void }) {
+export function ActiveFilterPills({ category, filters, onClear }: { category: Category; filters: ActiveFilters; onClear: (key: string) => void }) {
   const entries = Object.entries(filters);
   if (!entries.length) return null;
   return <div className="active-filters">{entries.map(([key, value]) => { const label = category.attributes.find((item) => item.key === key)?.label ?? key; const pretty = typeof value === "object" ? Object.entries(value).map(([bound, amount]) => `${bound} ${amount}`).join(" · ") : Array.isArray(value) ? value.join(", ") : String(value); return <button type="button" className="filter-pill" key={key} onClick={() => onClear(key)}>{label}: {pretty}<X size={13}/></button>; })}</div>;

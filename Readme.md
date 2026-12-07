@@ -47,7 +47,14 @@ The schema lives in `src/db/schema.ts` and mirrors `src/lib/catalog/types.ts`: `
 3. Load the sample catalogue into the database with `npm run db:seed`. It upserts by id, so it is safe to re-run, and it never deletes rows.
 4. After changing `schema.ts`, create a new migration with `npm run db:generate`, review the SQL in `src/db/migrations/`, then migrate. Browse data with `npm run db:studio`.
 
-Use `getDb()` from `src/db` in server code only. The site still reads the local sample data in `src/lib/catalog`; switching it to the database (and seeding it) is a separate step. Prices are `NUMERIC(12,2)` and come back from Drizzle as strings, and timestamps are `timestamptz`, so convert them when mapping rows to the TypeScript types.
+Use `getDb()` from `src/db` in server code only. Pages read the catalogue through `src/lib/catalog/repository.ts`:
+
+- With `DATABASE_URL` set, products and categories come from Neon (`src/db/catalogue.ts` maps rows to the types in `types.ts`). If the database is configured but a query fails, the request fails; it never silently falls back to sample data.
+- Without `DATABASE_URL`, the local sample data in `src/lib/catalog` is used, so the site still runs with no database.
+- Pages are cached and refreshed at most once a minute (`revalidate = 60`), so edits appear within about a minute. A build with `DATABASE_URL` set needs the database to be reachable.
+- Only `published` products are shown. `products.display_order` and `product_variants.display_order` control ordering (the first variant is the default selection).
+
+Prices are `NUMERIC(12,2)` and timestamps are `timestamptz`; `src/db/catalogue.ts` converts them to the TypeScript types.
 
 ## Catalogue model
 

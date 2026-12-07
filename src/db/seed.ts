@@ -76,7 +76,7 @@ export async function seedCatalogue(db: Db): Promise<SeedSummary> {
     summary.attributeDefinitions = definitionRows.length;
   }
 
-  for (const product of sampleProducts) {
+  for (const [productIndex, product] of sampleProducts.entries()) {
     const row = {
       id: product.id,
       categoryId: product.categoryId,
@@ -88,13 +88,14 @@ export async function seedCatalogue(db: Db): Promise<SeedSummary> {
       availability: product.availability,
       status: product.status,
       isDemo: product.isDemo ?? false,
+      displayOrder: productIndex + 1,
       createdAt: new Date(product.createdAt),
       updatedAt: new Date(product.updatedAt),
     };
     await db.insert(products).values(row).onConflictDoUpdate({ target: products.id, set: { ...row, id: undefined, createdAt: undefined } });
     summary.products += 1;
 
-    for (const variant of product.variants) {
+    for (const [variantIndex, variant] of product.variants.entries()) {
       const variantRow = {
         id: variant.id,
         productId: product.id,
@@ -106,6 +107,7 @@ export async function seedCatalogue(db: Db): Promise<SeedSummary> {
         retailPrice: variant.retailPrice === undefined ? null : variant.retailPrice.toFixed(2),
         currency: variant.currency ?? "INR",
         isActive: variant.isActive,
+        displayOrder: variantIndex + 1,
       };
       await db.insert(productVariants).values(variantRow).onConflictDoUpdate({ target: productVariants.id, set: { ...variantRow, id: undefined } });
       summary.variants += 1;
