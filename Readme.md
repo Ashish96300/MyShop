@@ -24,6 +24,20 @@ src/lib/business.ts              Verified business configuration and enquiry URL
 tests/catalog-filtering.test.ts  Filtering and configuration tests
 ```
 
+## Product images (Cloudinary)
+
+Images are delivered from Cloudinary with automatic format and quality (`f_auto,q_auto`) and responsive `srcset` sizes. No SDK or extra dependency is used; see `src/lib/cloudinary.ts`.
+
+1. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` to your cloud name (restart `npm run dev` afterwards; set the same variable in your hosting provider).
+2. Upload photos in the Cloudinary dashboard.
+3. Add an entry to a product's `images` array, using the Cloudinary public ID (or a full Cloudinary URL) as `imageUrl`:
+
+```ts
+images: [{ id: "img-paper-cup-1", productId: "p-cup-paper", imageUrl: "myshop/paper-tea-cup", altText: "White paper tea cup", displayOrder: 1 }]
+```
+
+Set `variantId` to show an image only for one variant. Products without an image (or with a public ID while the cloud name is unset) keep the "Product photo to be added" placeholder. Uploads from an admin page, which need `CLOUDINARY_API_SECRET` on the server only, are not part of this change.
+
 ## Catalogue model
 
 - `Category` owns an ordered set of `AttributeDefinition` records. Each definition states its type, options, unit, whether it is filterable and required, and whether it belongs to a product or a sellable variant.
