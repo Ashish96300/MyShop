@@ -2,7 +2,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Package, Search } from "lucide-react";
+import { Package, Search, Pencil } from "lucide-react";
+import Link from "next/link";
 
 type Product = {
   id: string;
@@ -109,6 +110,7 @@ export default function ProductList({ products }: ProductListProps) {
                   <th>Category</th>
                   <th>Status</th>
                   <th>Slug</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
 
@@ -132,6 +134,15 @@ export default function ProductList({ products }: ProductListProps) {
 
                     <td className="admin-table-slug">
                       {product.slug}
+                    </td>
+                    <td>
+                      <Link
+                        href={`/admin/products/${product.id}/edit`}
+                        className="admin-back-link"
+                      >
+                        <Pencil size={15} />
+                        Edit
+                      </Link>
                     </td>
                   </tr>
                 ))}
