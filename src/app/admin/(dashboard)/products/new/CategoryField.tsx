@@ -10,15 +10,19 @@ type Category = {
 
 export default function CategoryField({
   categories,
+  defaultCategoryId = "",
 }: {
   categories: Category[];
+  defaultCategoryId?: string;
 }) {
   const [isNewCategory, setIsNewCategory] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState(defaultCategoryId);
 
   return (
     <div className="new-product-field">
-      <label htmlFor="category">Category <span>*</span></label>
+      <label htmlFor="category">
+        Category <span>*</span>
+      </label>
 
       <select
         id="category"
@@ -50,6 +54,7 @@ export default function CategoryField({
           <label htmlFor="categoryName">
             New category name <span>*</span>
           </label>
+
           <input
             id="categoryName"
             name="categoryName"
@@ -62,7 +67,7 @@ export default function CategoryField({
             type="button"
             onClick={() => {
               setIsNewCategory(false);
-              setSelectedCategory("");
+              setSelectedCategory(defaultCategoryId);
             }}
           >
             Choose an existing category

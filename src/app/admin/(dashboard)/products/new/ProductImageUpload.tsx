@@ -9,9 +9,20 @@ type UploadedImage = {
   publicId: string;
 };
 
-export default function ProductImageUpload() {
+export default function ProductImageUpload({
+  initialImages = [],
+}: {
+  initialImages?: string[];
+}) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [images, setImages] = useState<UploadedImage[]>([]);
+
+  const [images, setImages] = useState<UploadedImage[]>(
+    initialImages.map((url, index) => ({
+      url,
+      publicId: `existing-${index}`,
+    }))
+  );
+
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
@@ -81,6 +92,7 @@ export default function ProductImageUpload() {
           ) : (
             <ImagePlus size={24} />
           )}
+
           <h3>{uploading ? "Uploading images..." : "Add product images"}</h3>
           <p>Click to choose one or more images</p>
           <span>PNG, JPG or WEBP · Max 5 MB each</span>
