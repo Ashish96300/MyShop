@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { business } from "@/lib/business";
+
+// @ts-ignore -- Next.js handles CSS side-effect imports.
 import "./globals.css";
 
 export const metadata: Metadata = {

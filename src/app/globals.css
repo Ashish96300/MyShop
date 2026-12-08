@@ -24,7 +24,25 @@
    20. Responsive: tablet  (max-width: 900px)
    21. Responsive: mobile  (max-width: 620px)
    22. Reduced motion
+   top.Home page image
    ========================================================================== */
+.hero-art {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  min-height: 420px;
+}
+
+.hero-product-image {
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 900px) {
+  .hero-art {
+    min-height: 300px;
+  }
+}
 
 /* --------------------------------------------------------------------------
    01. Design tokens
