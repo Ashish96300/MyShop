@@ -224,33 +224,40 @@ select {
   gap: 10px;
 }
 
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px 12px 12px 4px;
-  background: var(--forest);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: -0.08em;
+/* The logo file has a wide transparent margin, so zoom it inside a circle */
+.brand-logo {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.brand-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.19);
 }
 
 .brand-lockup strong,
 .brand-lockup small {
   display: block;
+  white-space: nowrap;
 }
 
 .brand-lockup strong {
-  font: 700 16px var(--display);
-  letter-spacing: -0.035em;
+  font: 800 24px / 1.1 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--forest-deep);
 }
 
 .brand-lockup small {
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--forest);
   margin-top: 2px;
 }
 
@@ -436,12 +443,12 @@ select {
   justify-self: center;
   align-self: center;
   width: 100%;
-  max-width: 540px;
-  height: 460px;
+  max-width: 500px;
+  aspect-ratio: 1;
   min-width: 0;
   display: grid;
   place-items: center;
-  border-radius: 22px;
+  border-radius: 32px;
   overflow: hidden;
   background: radial-gradient(
     circle at center,
@@ -452,10 +459,8 @@ select {
 }
 
 .hero-product-image {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
-  padding: 8px;
-  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.2));
   transition: transform 0.45s ease;
 }
 
@@ -766,34 +771,111 @@ select {
 .site-footer {
   background: var(--forest-deep);
   color: #ecf1e8;
+  scroll-margin-top: 80px;
 }
 
 .footer-inner {
   max-width: var(--content-narrow);
-  min-height: 125px;
   margin: auto;
-  padding: 28px 0;
+  padding: 56px 0 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 48px;
+}
+
+.footer-brand {
+  gap: 18px;
+}
+
+.footer-brand .brand-logo {
+  width: 96px;
+  height: 96px;
+}
+
+.site-footer .footer-brand strong {
+  font-size: clamp(30px, 4vw, 44px);
+  color: #fff;
+}
+
+.site-footer .footer-brand small {
+  font-size: clamp(20px, 2.6vw, 28px);
+  color: #e4b773;
+}
+
+.footer-about p {
+  max-width: 420px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #d3e0d5;
+}
+
+.footer-contact h2 {
+  margin: 0 0 18px;
+  font-size: 27px;
+}
+
+.contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contact-actions a {
   display: flex;
   align-items: center;
-  gap: 28px;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 10px;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--forest-deep);
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.footer-brand .brand-mark {
+.contact-actions a:hover {
   background: #e7d5ac;
-  color: var(--forest);
+  transform: translateY(-2px);
 }
 
-.footer-brand small {
-  color: #b9cabc;
+.facebook-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--forest-deep);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
 }
 
-.footer-inner > p {
-  font-size: 13px;
-  color: #c4d2c7;
-  flex: 1;
+.contact-details {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.contact-details li {
+  display: flex;
+  gap: 12px;
+}
+
+.contact-details svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #e4b773;
 }
 
 .footer-note {
+  max-width: var(--content-narrow);
+  margin: 0 auto;
+  padding: 18px 0 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 12px;
   color: #b9cabc;
 }
@@ -1499,7 +1581,6 @@ select {
 
 .hero-art {
   width: 100%;
-  height: 360px;
   min-height: 0;
   transform: none;
   border-radius:10%;
@@ -1532,6 +1613,13 @@ select {
 
   /* Footer */
   .footer-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .footer-note {
     padding-left: 28px;
     padding-right: 28px;
   }
@@ -1570,9 +1658,17 @@ select {
     padding: 0 18px;
   }
 
-  .brand-mark {
-    width: 34px;
-    height: 34px;
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-lockup strong {
+    font-size: 17px;
+  }
+
+  .brand-lockup small {
+    font-size: 12px;
   }
 
   .main-nav {
@@ -1629,7 +1725,6 @@ select {
 .hero-art {
   width: 100%;
   max-width: 440px;
-  height: 300px;
   min-height: 0;
   transform: none;
   margin: 25px auto 0;
@@ -1750,19 +1845,17 @@ select {
 
   /* Footer */
   .footer-inner {
-    padding: 23px 20px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    padding: 38px 20px 28px;
   }
 
-  .footer-inner > p {
-    font-size: 11px;
+  .footer-brand .brand-logo {
+    width: 72px;
+    height: 72px;
   }
 
   .footer-note {
-    grid-column: 1 / -1;
-    font-size: 11px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   /* Page shell */
