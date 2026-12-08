@@ -196,9 +196,15 @@ select {
    06. Site header & navigation
    -------------------------------------------------------------------------- */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   height: 80px;
-  background: var(--cream-light);
-  border-bottom: 1px solid rgba(23, 77, 54, 0.09);
+  background: rgba(220, 231, 214, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid rgba(23, 77, 54, 0.14);
+  box-shadow: 0 4px 18px rgba(16, 58, 41, 0.08);
 }
 
 .header-inner {
@@ -251,13 +257,49 @@ select {
 .main-nav {
   display: flex;
   gap: 34px;
-  color: #586057;
-  font-size: 14px;
+  color: #1f2a22;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.main-nav a {
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Underline that grows on hover and keyboard focus */
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.main-nav a:hover {
+  transform: translateY(-1px);
 }
 
 .main-nav a:hover,
 .underlined-link:hover {
   color: var(--forest);
+}
+
+/* Keep anchor targets clear of the sticky header */
+#categories,
+#about {
+  scroll-margin-top: 80px;
 }
 
 .header-cta {
