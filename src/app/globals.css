@@ -36,15 +36,16 @@
   --forest-deep: #103a29;
   --forest-hover: #0e3b29;
   --cream: #f5f0e5;
-  --cream-light: #fbf9f4;
+  --cream-light: #f1f0e7;
   --orange: #d99a47;
-  --charcoal: #292d29;
+  --charcoal: #29372e;
 
   /* Neutrals */
   --muted: #50564e;
-  --line: #e8e4d9;
+  --line: #d8dccf;
+  --section-alt: #e5e8dc;
   --white: #fff;
-  --surface: #fffefa;
+  --surface: #f8f8f2;
 
   /* Typography */
   --sans: Arial, Helvetica, sans-serif;
@@ -145,7 +146,7 @@ select {
 }
 
 .button-secondary {
-  border: 1px solid #cbd2c5;
+  border: 1px solid var(--line);
   background: var(--surface);
   color: var(--forest);
   margin-top: 9px;
@@ -709,8 +710,8 @@ select {
 .wholesale-band {
   max-width: var(--content-narrow);
   margin: 0 auto 65px;
-  background: #f0eadb;
-  border: 1px solid #e7deca;
+  background: var(--section-alt);
+  border: 1px solid var(--line);
   padding: 32px 37px;
   display: flex;
   align-items: center;
@@ -722,7 +723,7 @@ select {
   width: 45px;
   height: 45px;
   flex: none;
-  background: #fff9ed;
+  background: var(--surface);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -763,6 +764,34 @@ select {
 
 .trust-strip svg {
   color: var(--forest);
+}
+
+/* Alternate home page sections */
+.intro-strip,
+.featured-section,
+.trust-strip {
+  background: var(--section-alt);
+}
+
+/* Stretch these centred blocks' background to the full screen width */
+.featured-section,
+.trust-strip {
+  box-shadow: 0 0 0 100vmax var(--section-alt);
+  clip-path: inset(0 -100vmax);
+}
+
+.featured-section {
+  padding-top: 60px;
+}
+
+.wholesale-band {
+  margin-top: 56px;
+}
+
+.trust-strip {
+  margin-bottom: 0;
+  padding-top: 28px;
+  padding-bottom: 28px;
 }
 
 /* --------------------------------------------------------------------------
@@ -1038,7 +1067,7 @@ select {
    -------------------------------------------------------------------------- */
 .filter-panel {
   align-self: start;
-  background: #f7f4eb;
+  background: var(--section-alt);
   border: 1px solid var(--line);
   padding: 15px;
   border-radius: 4px;
@@ -1058,7 +1087,7 @@ select {
 
 .filter-group {
   border: 0;
-  border-bottom: 1px solid #e5e0d5;
+  border-bottom: 1px solid var(--line);
   padding: 12px 0;
   margin: 0;
 }
@@ -1090,7 +1119,7 @@ select {
 .text-filter-input {
   width: 100%;
   height: 34px;
-  border: 1px solid #e1ddd1;
+  border: 1px solid var(--line);
   background: var(--surface);
   border-radius: 3px;
   padding: 0 8px;
@@ -1140,7 +1169,7 @@ select {
 .product-image {
   height: 180px;
   position: relative;
-  background: #eeeade;
+  background: var(--section-alt);
   overflow: hidden;
 }
 
@@ -1159,7 +1188,7 @@ select {
   justify-content: center;
   gap: 10px;
   color: #555c53;
-  background: linear-gradient(140deg, #f0eee4, #e9e6da);
+  background: linear-gradient(140deg, #e9ebe1, #dfe3d5);
 }
 
 .image-placeholder span {
@@ -1356,7 +1385,7 @@ select {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 8px;
-  border-top: 1px solid #eeeade;
+  border-top: 1px solid var(--line);
   padding-top: 10px;
   margin-top: 12px;
 }
@@ -1448,7 +1477,7 @@ select {
 .detail-image {
   height: 420px;
   position: relative;
-  background: #eeeade;
+  background: var(--section-alt);
   border: 1px solid var(--line);
   border-radius: 5px;
   overflow: hidden;
@@ -1552,7 +1581,7 @@ select {
   justify-content: space-between;
   gap: 20px;
   padding: 9px 0;
-  border-bottom: 1px solid #ece8df;
+  border-bottom: 1px solid var(--line);
   font-size: 13px;
 }
 
