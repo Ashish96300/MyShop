@@ -1502,6 +1502,8 @@ select {
   height: 360px;
   min-height: 0;
   transform: none;
+  border-radius:10%;
+  overflow: hidden;
 }
   .hero-proof {
     flex-direction: column;
@@ -1631,6 +1633,8 @@ select {
   min-height: 0;
   transform: none;
   margin: 25px auto 0;
+  border-radius: 10%;
+  overflow: hidden;
 }
 
   .hero-index {
