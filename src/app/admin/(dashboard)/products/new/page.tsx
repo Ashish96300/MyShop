@@ -13,6 +13,7 @@ import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { categories } from "@/db/schema";
 import { createProduct } from "./actions";
+import CategoryField from "./CategoryField";
 
 export const dynamic = "force-dynamic";
 
@@ -93,23 +94,7 @@ export default async function NewProductPage() {
                 </div>
 
                 <div className="new-product-field">
-                  <label htmlFor="category">Category <span>*</span></label>
-                    <select
-                      id="category"
-                      name="categoryId"
-                      defaultValue=""
-                      required
-                    >
-                      <option value="" disabled>
-                        Select category
-                      </option>
-
-                      {allCategories.map((category) => (
-                        <option key={category.id} value={category.id}>
-                          {category.name}
-                        </option>
-                      ))}
-                    </select>
+                    <CategoryField categories={allCategories} />
                 </div>
               </div>
             </div>
