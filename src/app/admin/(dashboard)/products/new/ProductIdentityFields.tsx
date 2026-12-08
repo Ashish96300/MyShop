@@ -11,10 +11,20 @@ function generateSlug(value: string) {
     .replace(/^-+|-+$/g, "");
 }
 
-export default function ProductIdentityFields() {
-  const [name, setName] = useState("");
-  const [slug, setSlug] = useState("");
-  const [slugManuallyEdited, setSlugManuallyEdited] = useState(false);
+type ProductIdentityFieldsProps = {
+  initialName?: string;
+  initialSlug?: string;
+};
+
+export default function ProductIdentityFields({
+  initialName = "",
+  initialSlug = "",
+}: ProductIdentityFieldsProps) {
+  const [name, setName] = useState(initialName);
+  const [slug, setSlug] = useState(initialSlug);
+  const [slugManuallyEdited, setSlugManuallyEdited] = useState(
+    Boolean(initialSlug)
+  );
 
   function handleNameChange(value: string) {
     setName(value);
@@ -63,8 +73,7 @@ export default function ProductIdentityFields() {
           required
         />
         <small>
-          Used in your product page URL.
-          {" "}
+          Used in your product page URL.{" "}
           <button type="button" onClick={resetSlug}>
             Generate from name
           </button>
