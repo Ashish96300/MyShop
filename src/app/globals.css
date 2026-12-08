@@ -41,7 +41,7 @@
   --charcoal: #292d29;
 
   /* Neutrals */
-  --muted: #71766f;
+  --muted: #50564e;
   --line: #e8e4d9;
   --white: #fff;
   --surface: #fffefa;
@@ -72,7 +72,7 @@ body {
   background: var(--cream-light);
   color: var(--charcoal);
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 17px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -120,7 +120,7 @@ select {
   justify-content: center;
   gap: 10px;
   padding: 13px 17px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
   transition:
     transform 0.18s ease,
@@ -156,7 +156,7 @@ select {
   background: none;
   padding: 4px;
   color: var(--forest);
-  font-size: 9px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -164,7 +164,7 @@ select {
   display: flex;
   gap: 9px;
   align-items: center;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--forest);
   border-bottom: 1px solid #aebcaf;
   padding-bottom: 7px;
@@ -181,7 +181,7 @@ select {
   gap: 8px;
   background: var(--forest-deep);
   color: #d9e5d9;
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 0.035em;
 }
 
@@ -228,7 +228,7 @@ select {
   place-items: center;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: -0.08em;
 }
 
@@ -238,12 +238,12 @@ select {
 }
 
 .brand-lockup strong {
-  font: 700 14px var(--display);
+  font: 700 16px var(--display);
   letter-spacing: -0.035em;
 }
 
 .brand-lockup small {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -252,7 +252,7 @@ select {
   display: flex;
   gap: 34px;
   color: #586057;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .main-nav a:hover,
@@ -265,7 +265,7 @@ select {
   padding: 11px 15px;
   border-radius: 6px;
   color: var(--forest);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -307,6 +307,11 @@ select {
     );
 }
 
+/* Empty decorative div: keep it out of the hero grid */
+.hero-grain {
+  display: none;
+}
+
 /* Hero copy */
 .hero-copy {
   position: relative;
@@ -319,7 +324,7 @@ select {
   align-items: center;
   gap: 9px;
   color: #d2dfd2;
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -344,7 +349,7 @@ select {
 .hero-copy > p {
   max-width: 410px;
   color: #d3e0d5;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.8;
   margin: 0;
 }
@@ -361,7 +366,7 @@ select {
   align-items: center;
   gap: 8px;
   color: #d5e0d6;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .hero-proof {
@@ -369,7 +374,7 @@ select {
   gap: 22px;
   margin-top: 48px;
   color: #ccdbcf;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .hero-proof span {
@@ -500,7 +505,7 @@ select {
   display: grid;
   place-items: center;
   text-align: center;
-  font: 600 11px / 1.35 var(--display);
+  font: 600 14px / 1.35 var(--display);
   transform: rotate(9deg);
   box-shadow: 0 9px 20px #092c1e55;
 }
@@ -510,7 +515,7 @@ select {
   left: 0;
   bottom: 15px;
   color: #c9d7cb;
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -520,7 +525,7 @@ select {
   right: 6.5%;
   bottom: 25px;
   color: #b9cabc;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.11em;
 }
 
@@ -538,12 +543,12 @@ select {
 }
 
 .intro-strip p {
-  font: 600 14px var(--display);
+  font: 600 16px var(--display);
   letter-spacing: -0.02em;
 }
 
 .intro-strip span {
-  font-size: 10px;
+  font-size: 13px;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -571,11 +576,11 @@ select {
 }
 
 .eyebrow {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: #718070;
+  color: #555c53;
 }
 
 .section-heading h2,
@@ -588,7 +593,7 @@ select {
 .section-aside {
   max-width: 310px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
   margin: 0;
 }
@@ -636,12 +641,12 @@ select {
 }
 
 .category-card-copy strong {
-  font: 600 12px var(--display);
+  font: 600 14px var(--display);
   display: block;
 }
 
 .category-card-copy small {
-  font-size: 9px;
+  font-size: 12px;
   color: var(--muted);
   display: block;
   margin-top: 5px;
@@ -687,7 +692,7 @@ select {
 }
 
 .wholesale-band p {
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--muted);
   margin: 7px 0 0;
@@ -699,8 +704,8 @@ select {
   display: flex;
   justify-content: center;
   gap: 80px;
-  color: #778076;
-  font-size: 10px;
+  color: #555c53;
+  font-size: 13px;
 }
 
 .trust-strip span {
@@ -741,13 +746,13 @@ select {
 }
 
 .footer-inner > p {
-  font-size: 10px;
+  font-size: 13px;
   color: #c4d2c7;
   flex: 1;
 }
 
 .footer-note {
-  font-size: 9px;
+  font-size: 12px;
   color: #b9cabc;
 }
 
@@ -775,13 +780,13 @@ select {
 }
 
 .page-heading p {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin: 0;
 }
 
 .sample-note {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.03em;
   color: #897853;
   background: #f4eddc;
@@ -793,8 +798,8 @@ select {
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 10px;
-  color: #899087;
+  font-size: 13px;
+  color: #555c53;
   margin-bottom: 30px;
 }
 
@@ -824,7 +829,7 @@ select {
   border-radius: 30px;
   padding: 9px 14px;
   background: var(--surface);
-  font-size: 10px;
+  font-size: 13px;
   color: #5f685f;
 }
 
@@ -852,7 +857,7 @@ select {
   gap: 9px;
   padding: 0 12px;
   border-radius: 4px;
-  color: #7b857b;
+  color: #555c53;
 }
 
 .search-field:focus-within {
@@ -864,12 +869,12 @@ select {
   outline: 0;
   background: transparent;
   width: 100%;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--charcoal);
 }
 
 .search-field input::placeholder {
-  color: #a3a79f;
+  color: #555c53;
 }
 
 /* Shown on mobile only (see the mobile breakpoint) */
@@ -883,11 +888,11 @@ select {
   border-radius: 4px;
   padding: 0 12px;
   color: var(--forest);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .result-count {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   margin-left: auto;
 }
@@ -923,7 +928,7 @@ select {
 }
 
 .filter-panel-heading h2 {
-  font: 600 12px var(--display);
+  font: 600 14px var(--display);
   margin: 0;
 }
 
@@ -941,13 +946,13 @@ select {
 .filter-group legend,
 .filter-label {
   padding: 0 0 8px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
   display: block;
 }
 
 .unit-label {
-  color: #899087;
+  color: #555c53;
   font-weight: 400;
 }
 
@@ -965,7 +970,7 @@ select {
   background: var(--surface);
   border-radius: 3px;
   padding: 0 8px;
-  font-size: 10px;
+  font-size: 13px;
   color: #4e574e;
   outline-color: #91a792;
 }
@@ -978,8 +983,8 @@ select {
 }
 
 .range-inputs span {
-  font-size: 9px;
-  color: #8a8f87;
+  font-size: 12px;
+  color: #555c53;
 }
 
 .range-inputs input {
@@ -990,7 +995,7 @@ select {
   display: flex;
   gap: 7px;
   align-items: center;
-  font-size: 10px;
+  font-size: 13px;
   color: #5d655c;
   margin: 6px 0;
 }
@@ -1029,14 +1034,14 @@ select {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #98a08f;
+  color: #555c53;
   background: linear-gradient(140deg, #f0eee4, #e9e6da);
 }
 
 .image-placeholder span {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.035em;
-  color: #858b80;
+  color: #555c53;
 }
 
 .demo-tag {
@@ -1045,7 +1050,7 @@ select {
   left: 10px;
   background: #fffdf5e8;
   color: #887046;
-  font-size: 8px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 6px 8px;
@@ -1057,7 +1062,7 @@ select {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.035em;
   padding: 5px 8px;
   border-radius: 20px;
@@ -1089,8 +1094,8 @@ select {
 }
 
 .variant-picker > span {
-  font-size: 9px;
-  color: #737a70;
+  font-size: 12px;
+  color: #555c53;
 }
 
 .variant-picker select {
@@ -1102,14 +1107,14 @@ select {
   border-radius: 3px;
   padding: 9px 28px 9px 9px;
   color: #4f594e;
-  font-size: 9px;
+  font-size: 12px;
   width: 100%;
   min-width: 0;
 }
 
 .single-variant-note {
-  font-size: 9px;
-  color: #72796f;
+  font-size: 12px;
+  color: #555c53;
   padding: 8px 9px;
   margin: 8px 0 0;
   border: 1px solid var(--line);
@@ -1125,19 +1130,19 @@ select {
 }
 
 .price-label {
-  font-size: 8px;
-  color: #858b80;
+  font-size: 11px;
+  color: #555c53;
 }
 
 .price-display strong {
-  font: 600 12px var(--display);
+  font: 600 14px var(--display);
   color: var(--forest);
 }
 
 .pack-note {
   margin: 8px 0 0;
-  font-size: 8px;
-  color: #81877d;
+  font-size: 11px;
+  color: #555c53;
 }
 
 /* --------------------------------------------------------------------------
@@ -1200,7 +1205,7 @@ select {
 }
 
 .product-card-copy .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .product-card-copy h3 {
@@ -1214,9 +1219,9 @@ select {
 }
 
 .product-card-copy p {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.55;
-  color: #7b8178;
+  color: #555c53;
   margin: 0;
 }
 
@@ -1238,7 +1243,7 @@ select {
   gap: 4px;
   flex: none;
   color: var(--forest);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1288,7 +1293,7 @@ select {
 }
 
 .empty-state p {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--muted);
 }
 
@@ -1305,7 +1310,7 @@ select {
   align-items: center;
   gap: 8px;
   color: var(--forest);
-  font-size: 10px;
+  font-size: 13px;
   margin-bottom: 22px;
 }
 
@@ -1326,7 +1331,7 @@ select {
 }
 
 .image-placeholder.large {
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .detail-copy {
@@ -1340,9 +1345,9 @@ select {
 }
 
 .detail-description {
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
-  color: #737a70;
+  color: #555c53;
   max-width: 410px;
 }
 
@@ -1356,7 +1361,7 @@ select {
 }
 
 .detail-copy .variant-picker select {
-  font-size: 11px;
+  font-size: 14px;
   padding: 12px;
 }
 
@@ -1372,7 +1377,7 @@ select {
 }
 
 .detail-price > span {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted);
   padding-bottom: 2px;
 }
@@ -1396,9 +1401,9 @@ select {
 }
 
 .detail-note {
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.6;
-  color: #878b82;
+  color: #555c53;
   max-width: 350px;
   margin: 11px 0 0;
 }
@@ -1410,7 +1415,7 @@ select {
 }
 
 .specifications h2 {
-  font: 600 14px var(--display);
+  font: 600 16px var(--display);
   margin: 0 0 10px;
 }
 
@@ -1424,11 +1429,11 @@ select {
   gap: 20px;
   padding: 9px 0;
   border-bottom: 1px solid #ece8df;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .specifications dt {
-  color: #7b8178;
+  color: #555c53;
 }
 
 .specifications dd {
@@ -1510,7 +1515,7 @@ select {
 @media (max-width: 620px) {
   /* Announcement & header */
   .announcement {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .site-header {
@@ -1531,7 +1536,7 @@ select {
   }
 
   .header-cta {
-    font-size: 9px;
+    font-size: 12px;
     padding: 9px 11px;
   }
 
@@ -1556,7 +1561,7 @@ select {
   }
 
   .hero-copy > p {
-    font-size: 12px;
+    font-size: 14px;
     max-width: 370px;
   }
 
@@ -1566,7 +1571,7 @@ select {
   }
 
   .hero-secondary {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .hero-proof {
@@ -1574,7 +1579,7 @@ select {
     flex-wrap: wrap;
     gap: 13px 18px;
     margin-top: 28px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
 .hero-art {
@@ -1589,7 +1594,7 @@ select {
   .hero-index {
     right: 20px;
     bottom: 15px;
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .catalogue-board {
@@ -1603,7 +1608,7 @@ select {
 
   .catalogue-board-row {
     height: 30px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   /* Intro strip */
@@ -1613,11 +1618,11 @@ select {
   }
 
   .intro-strip p {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .intro-strip span {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   /* Sections & headings */
@@ -1639,12 +1644,12 @@ select {
   }
 
   .section-aside {
-    font-size: 9px;
+    font-size: 12px;
     max-width: 48%;
   }
 
   .underlined-link {
-    font-size: 9px;
+    font-size: 12px;
     white-space: nowrap;
     margin-top: 20px;
   }
@@ -1677,11 +1682,11 @@ select {
   }
 
   .wholesale-band p {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .wholesale-band .button {
-    font-size: 9px;
+    font-size: 12px;
     padding: 10px;
     margin-top: 3px;
   }
@@ -1690,7 +1695,7 @@ select {
     margin: 0 20px 42px;
     gap: 14px;
     flex-wrap: wrap;
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .trust-strip span {
@@ -1706,12 +1711,12 @@ select {
   }
 
   .footer-inner > p {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .footer-note {
     grid-column: 1 / -1;
-    font-size: 8px;
+    font-size: 11px;
   }
 
   /* Page shell */
@@ -1729,7 +1734,7 @@ select {
   }
 
   .page-heading p {
-    font-size: 10px;
+    font-size: 13px;
     line-height: 1.65;
   }
 
@@ -1754,12 +1759,12 @@ select {
   .filter-toggle {
     height: 39px;
     display: inline-flex;
-    font-size: 9px;
+    font-size: 12px;
     padding: 0 9px;
   }
 
   .result-count {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   /* Catalogue layout & filters: the panel is collapsed until toggled */
@@ -1781,7 +1786,7 @@ select {
   }
 
   .filter-panel-heading h2 {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .filter-group {
@@ -1807,19 +1812,19 @@ select {
   }
 
   .product-card-copy h3 {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .product-card-copy p {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .product-card-copy .eyebrow {
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .availability-pill {
-    font-size: 7px;
+    font-size: 11px;
     padding: 4px 6px;
   }
 
@@ -1832,7 +1837,7 @@ select {
     top: 7px;
     left: 7px;
     padding: 5px;
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .variant-picker {
@@ -1840,21 +1845,21 @@ select {
   }
 
   .variant-picker > span {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .variant-picker select {
-    font-size: 8px;
+    font-size: 11px;
     padding: 8px 22px 8px 7px;
     background-position: right 7px center;
   }
 
   .price-label {
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .price-display strong {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .product-card-bottom {
@@ -1863,7 +1868,7 @@ select {
   }
 
   .card-enquiry-link {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .icon-link {
@@ -1872,7 +1877,7 @@ select {
   }
 
   .pack-note {
-    font-size: 7px;
+    font-size: 11px;
   }
 
   /* Product detail */
@@ -1894,7 +1899,7 @@ select {
   }
 
   .detail-description {
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .detail-copy .variant-picker {
@@ -1902,7 +1907,7 @@ select {
   }
 
   .detail-copy .variant-picker select {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .detail-price {
