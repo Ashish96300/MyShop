@@ -4,7 +4,7 @@ export const business = {
   whatsappNumber: "919630046817", // Add the verified number in international format, without +.
   // Placeholder contact details shown in the footer. Replace with the real ones.
   phone: "+91 9926789817 , +91 9630046817",
-  address: "Shop No. 00, Main Market Road, Your City, State - 000000",
+  address: "Maheswar Chouraha Dhamnod, Dhar, M.P",
   hours: "Sun - Sat, 9:00 AM - 9:30 PM",
   facebookUrl: "https://www.facebook.com/",
   mapUrl: "https://maps.app.goo.gl/r581uvTyFSQCX3d87/",
