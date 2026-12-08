@@ -12,6 +12,7 @@ import {
 import { asc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { categories } from "@/db/schema";
+import { createProduct } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +41,7 @@ export default async function NewProductPage() {
         </div>
       </div>
 
-      <form className="new-product-layout">
+      <form action={createProduct} className="new-product-layout">
         <div className="new-product-main">
           <section className="new-product-card">
             <div className="new-product-card-heading">
@@ -197,7 +198,7 @@ export default async function NewProductPage() {
                 defaultValue="available"
               >
                 <option value="available">Available</option>
-                <option value="unavailable">Unavailable</option>
+                <option value="out_of_stock">Out of stock</option>
                 <option value="on_request">On request</option>
               </select>
             </div>
@@ -209,7 +210,12 @@ export default async function NewProductPage() {
               Publish product
             </button>
 
-            <button type="button" className="new-product-draft-button">
+            <button
+              type="submit"
+              name="forceDraft"
+              value="true"
+              className="new-product-draft-button"
+            >
               <Save size={17} />
               Save as draft
             </button>
