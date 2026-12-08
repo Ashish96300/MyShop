@@ -7,6 +7,7 @@ import { categories, products } from "@/db/schema";
 import { desc, eq } from "drizzle-orm";
 import ProductList from "./product-list";
 
+
 export const dynamic = "force-dynamic";
 
 export default async function AdminProductsPage() {

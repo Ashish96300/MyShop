@@ -14,6 +14,7 @@ import { getDb } from "@/db";
 import { categories } from "@/db/schema";
 import { createProduct } from "./actions";
 import CategoryField from "./CategoryField";
+import ProductImageUpload from "./ProductImageUpload";
 
 export const dynamic = "force-dynamic";
 
@@ -111,14 +112,7 @@ export default async function NewProductPage() {
               </div>
             </div>
 
-            <div className="new-product-upload">
-              <div className="new-product-upload-icon">
-                <ImagePlus size={24} />
-              </div>
-              <h3>Add product images</h3>
-              <p>Cloudinary image upload will be connected next.</p>
-              <span>PNG, JPG or WEBP</span>
-            </div>
+            <ProductImageUpload />
           </section>
 
           <section className="new-product-card">
