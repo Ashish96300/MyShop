@@ -4,7 +4,7 @@
 import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { getDb } from "@/db";
-import { categories, products } from "@/db/schema";
+import { categories, products,productImages  } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth/session";
 import { randomUUID } from "node:crypto";
 
@@ -38,6 +38,10 @@ export async function createProduct(formData: FormData) {
   const availability = String(
     formData.get("availability") ?? "on_request"
   );
+  const imageUrls = formData
+  .getAll("imageUrls")
+  .map((value) => String(value).trim())
+  .filter(Boolean);
 
   if (!name || !slug) {
     throw new Error("Product name and slug are required.");
@@ -139,8 +143,10 @@ export async function createProduct(formData: FormData) {
     }
   }
 
+  const productId = `p-${randomUUID()}`;
+
   await db.insert(products).values({
-    id: `p-${randomUUID()}`,
+    id: productId,
     name,
     slug,
     description,
@@ -152,6 +158,16 @@ export async function createProduct(formData: FormData) {
       | "out_of_stock"
       | "on_request",
   });
+  if (imageUrls.length > 0) {
+  await db.insert(productImages).values(
+    imageUrls.map((imageUrl, index) => ({
+      id: `img-${randomUUID()}`,
+      productId,
+      imageUrl,
+      displayOrder: index,
+    }))
+  );
+}
 
   redirect("/admin/products");
 }

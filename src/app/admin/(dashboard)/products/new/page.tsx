@@ -15,6 +15,7 @@ import { categories } from "@/db/schema";
 import { createProduct } from "./actions";
 import CategoryField from "./CategoryField";
 import ProductImageUpload from "./ProductImageUpload";
+import ProductIdentityFields from "./ProductIdentityFields";
 
 export const dynamic = "force-dynamic";
 
@@ -57,26 +58,7 @@ export default async function NewProductPage() {
             </div>
 
             <div className="new-product-fields">
-              <div className="new-product-field">
-                <label htmlFor="name">Product name <span>*</span></label>
-                <input
-                  id="name"
-                  name="name"
-                  placeholder="e.g. Premium Paper Dona"
-                  required
-                />
-              </div>
-
-              <div className="new-product-field">
-                <label htmlFor="slug">URL slug <span>*</span></label>
-                <input
-                  id="slug"
-                  name="slug"
-                  placeholder="premium-paper-dona"
-                  required
-                />
-                <small>Used in your product page URL.</small>
-              </div>
+              <ProductIdentityFields />
 
               <div className="new-product-field">
                 <label htmlFor="description">Description</label>
