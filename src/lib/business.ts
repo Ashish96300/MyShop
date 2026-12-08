@@ -7,12 +7,30 @@ export const business = {
   address: "Shop No. 00, Main Market Road, Your City, State - 000000",
   hours: "Sun - Sat, 9:00 AM - 9:30 PM",
   facebookUrl: "https://www.facebook.com/",
-  mapUrl: "https://maps.app.goo.gl/pUC76tm3rbjhR1NR9",
+  mapUrl: "https://maps.app.goo.gl/r581uvTyFSQCX3d87/",
 };
 
-export function getProductEnquiryUrl(productName: string, variantName?: string): string | undefined {
+
+export function getProductEnquiryUrl(
+  productName: string,
+  variantName?: string,
+  productUrl?: string,
+  imageUrl?: string,
+): string | undefined {
   if (!business.whatsappNumber) return undefined;
-  const subject = variantName ? `${productName} — ${variantName}` : productName;
-  const message = `Hello, I am interested in ${subject}. Please share the available sizes and pricing.`;
+
+  const subject = variantName
+    ? `${productName} — ${variantName}`
+    : productName;
+
+  const message = [
+    `Hello, I am interested in ${subject}.`,
+    `Please share the available sizes and pricing.`,
+    productUrl ? `\nProduct link: ${productUrl}` : "",
+    imageUrl ? `Product image: ${imageUrl}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
   return `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
