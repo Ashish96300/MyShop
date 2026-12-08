@@ -334,3 +334,28 @@ export async function updateProduct(formData: FormData) {
   redirect("/admin/products");
 }
 
+
+export async function deleteProduct(formData: FormData) {
+  await requireAdmin();
+
+  const id = String(formData.get("id") ?? "").trim();
+
+  if (!id) {
+    throw new Error("Product ID is required.");
+  }
+
+  const db = getDb();
+
+  const [deletedProduct] = await db
+    .delete(products)
+    .where(eq(products.id, id))
+    .returning({ id: products.id });
+
+  if (!deletedProduct) {
+    throw new Error("Product not found.");
+  }
+
+  redirect("/admin/products");
+}
+
+

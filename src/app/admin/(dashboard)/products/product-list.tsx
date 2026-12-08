@@ -2,8 +2,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Package, Search, Pencil } from "lucide-react";
+import { Package, Search, Pencil, Trash2 } from "lucide-react";
 import Link from "next/link";
+import { deleteProduct } from "./new/actions";
 
 type Product = {
   id: string;
@@ -21,8 +22,8 @@ export default function ProductList({ products }: ProductListProps) {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedStatus, setSelectedStatus] = useState("all");
+  const [productToDelete, setProductToDelete] = useState<Product | null>(null);
 
-  // Get unique categories from the products
   const categories = useMemo(() => {
     return Array.from(
       new Set(
@@ -33,7 +34,6 @@ export default function ProductList({ products }: ProductListProps) {
     ).sort();
   }, [products]);
 
-  // Apply search and filters
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
       const matchesSearch =
@@ -110,7 +110,9 @@ export default function ProductList({ products }: ProductListProps) {
                   <th>Category</th>
                   <th>Status</th>
                   <th>Slug</th>
-                  <th>Actions</th>
+                  <th style={{ minWidth: "190px", width: "190px" }}>
+                    Actions
+                  </th>
                 </tr>
               </thead>
 
@@ -125,25 +127,55 @@ export default function ProductList({ products }: ProductListProps) {
                     <td>{product.categoryName ?? "Uncategorised"}</td>
 
                     <td>
-                      <span
-                        className={`admin-status-badge ${product.status}`}
-                      >
+                      <span className={`admin-status-badge ${product.status}`}>
                         {product.status}
                       </span>
                     </td>
 
-                    <td className="admin-table-slug">
-                      {product.slug}
-                    </td>
-                    <td>
+                    <td className="admin-table-slug">{product.slug}</td>
+
+                    <td style={{ minWidth: "190px", width: "190px" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "12px",
+                        flexWrap: "nowrap",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
                       <Link
                         href={`/admin/products/${product.id}/edit`}
                         className="admin-back-link"
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "6px",
+                          flexShrink: 0,
+                          whiteSpace: "nowrap",
+                        }}
                       >
                         <Pencil size={15} />
                         Edit
                       </Link>
-                    </td>
+
+                      <button
+                        type="button"
+                        onClick={() => setProductToDelete(product)}
+                        className="admin-back-link text-red-600"
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "6px",
+                          flexShrink: 0,
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        <Trash2 size={15} />
+                        Delete
+                      </button>
+                    </div>
+                  </td>
                   </tr>
                 ))}
               </tbody>
@@ -151,6 +183,54 @@ export default function ProductList({ products }: ProductListProps) {
           </div>
         )}
       </section>
+
+      {productToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div
+            className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-product-title"
+          >
+            <div className="mb-4 flex items-center gap-3 text-red-600">
+              <Trash2 size={24} />
+              <h2 id="delete-product-title" className="text-lg font-semibold">
+                Delete product?
+              </h2>
+            </div>
+
+            <p className="mb-6 text-sm text-gray-600">
+              Are you sure you want to permanently delete{" "}
+              <strong>{productToDelete.name}</strong>? This will also delete
+              its variants and image records. This action cannot be undone.
+            </p>
+
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setProductToDelete(null)}
+                className="rounded-lg border px-4 py-2 text-sm"
+              >
+                Cancel
+              </button>
+
+              <form action={deleteProduct}>
+                <input
+                  type="hidden"
+                  name="id"
+                  value={productToDelete.id}
+                />
+                <button
+                  type="submit"
+                  className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white"
+                >
+                  Delete permanently
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
