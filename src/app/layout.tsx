@@ -21,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <div className="header-inner"><a className="brand-lockup" href="/"><span className="brand-logo"><Image src="/images/logo.webp" alt="" width={96} height={96}/></span><span><strong>Apna Pattal</strong><small>Dona Bhandar</small></span></a><nav className="main-nav" aria-label="Main navigation"><a href="/catalogue">Catalogue</a><a href="/#categories">Categories</a><a href="/#about">About</a></nav><a className="header-cta" href="/catalogue">Browse products <span aria-hidden="true">↗</span></a></div></header>{children}<footer className="site-footer" id="about">
         <div className="footer-inner">
           <div className="footer-about">
-            <div className="brand-lockup footer-brand"><span className="brand-logo"><Image src="/images/logo.webp" alt="" width={96} height={96}/></span><span><strong>Apna Pattal</strong><small>Dona Bhandar</small></span></div>
+            <div className="brand-lockup footer-brand"><span className="brand-logo"><Image src="/images/logo.webp" alt="" width={96} height={96}/></span><span><strong>Apna Pattal</strong><small>Dona Bhandar, Dhamnod</small></span></div>
             <p>Disposable plates, dona, cups and serving essentials for homes, caterers and celebrations. Retail and wholesale enquiries welcome.</p>
           </div>
           <div className="footer-contact">
