@@ -7,6 +7,7 @@ import { categories, products,productImages  } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth/session";
 import { randomUUID } from "node:crypto";
 import { and, eq, isNull, ne } from "drizzle-orm";
+import { deleteCloudinaryImage } from "@/lib/cloudinary-admin";
 
 export async function createProduct(formData: FormData) {
   await requireAdmin();
@@ -346,6 +347,18 @@ export async function deleteProduct(formData: FormData) {
 
   const db = getDb();
 
+  // Get all images belonging to this product
+  const images = await db
+    .select({ imageUrl: productImages.imageUrl })
+    .from(productImages)
+    .where(eq(productImages.productId, id));
+
+  // Delete images from Cloudinary first
+  for (const image of images) {
+    await deleteCloudinaryImage(image.imageUrl);
+  }
+
+  // Delete product from database
   const [deletedProduct] = await db
     .delete(products)
     .where(eq(products.id, id))
@@ -357,5 +370,4 @@ export async function deleteProduct(formData: FormData) {
 
   redirect("/admin/products");
 }
-
 
