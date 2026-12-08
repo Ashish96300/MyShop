@@ -293,7 +293,43 @@ export async function updateProduct(formData: FormData) {
       throw new Error("Selected category is not available.");
     }
   }
+  // Find existing product-wide images before replacing them.
+const previousImages = await db
+  .select({ imageUrl: productImages.imageUrl })
+  .from(productImages)
+  .where(
+    and(
+      eq(productImages.productId, id),
+      isNull(productImages.variantId)
+    )
+  );
 
+const nextImageSet = new Set(imageUrls);
+
+  // Delete only images that are no longer needed.
+  for (const imageUrl of new Set(previousImages.map((image) => image.imageUrl))) {
+    if (nextImageSet.has(imageUrl)) {
+      continue;
+    }
+
+    // Check whether another product or variant still uses this image.
+    const references = await db
+      .select({
+        productId: productImages.productId,
+        variantId: productImages.variantId,
+      })
+      .from(productImages)
+      .where(eq(productImages.imageUrl, imageUrl));
+
+    const isUsedElsewhere = references.some(
+      (reference) =>
+        reference.productId !== id || reference.variantId !== null
+    );
+
+    if (!isUsedElsewhere) {
+      await deleteCloudinaryImage(imageUrl);
+    }
+  }
   await db
     .update(products)
     .set({
