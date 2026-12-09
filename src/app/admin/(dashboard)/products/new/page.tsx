@@ -16,6 +16,7 @@ import { createProduct } from "./actions";
 import CategoryField from "./CategoryField";
 import ProductImageUpload from "./ProductImageUpload";
 import ProductIdentityFields from "./ProductIdentityFields";
+import VariantsEditor from "./VariantsEditor";
 
 export const dynamic = "force-dynamic";
 
@@ -108,13 +109,7 @@ export default async function NewProductPage() {
               </div>
             </div>
 
-            <div className="new-product-variants-empty">
-              <Layers3 size={23} />
-              <div>
-                <h3>No variants added yet</h3>
-                <p>Variant management will be available in the next step.</p>
-              </div>
-            </div>
+            <VariantsEditor />
           </section>
         </div>
 

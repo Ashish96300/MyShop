@@ -8,6 +8,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { randomUUID } from "node:crypto";
 import { and, eq, isNull, ne } from "drizzle-orm";
 import { deleteCloudinaryImage } from "@/lib/cloudinary-admin";
+import { parseVariants, syncVariants } from "@/lib/admin/variants";
 
 export async function createProduct(formData: FormData) {
   await requireAdmin();
@@ -43,6 +44,8 @@ export async function createProduct(formData: FormData) {
   .getAll("imageUrls")
   .map((value) => String(value).trim())
   .filter(Boolean);
+
+  const variants = parseVariants(formData);
 
   if (!name || !slug) {
     throw new Error("Product name and slug are required.");
@@ -159,6 +162,7 @@ export async function createProduct(formData: FormData) {
       | "out_of_stock"
       | "on_request",
   });
+  await syncVariants(db, productId, variants);
   if (imageUrls.length > 0) {
   await db.insert(productImages).values(
     imageUrls.map((imageUrl, index) => ({
@@ -197,6 +201,8 @@ export async function updateProduct(formData: FormData) {
     .getAll("imageUrls")
     .map((value) => String(value).trim())
     .filter(Boolean);
+
+  const variants = parseVariants(formData);
 
   if (!id || !name || !slug) {
     throw new Error("Product ID, name and slug are required.");
@@ -346,6 +352,8 @@ const nextImageSet = new Set(imageUrls);
       updatedAt: new Date(),
     })
     .where(eq(products.id, id));
+
+  await syncVariants(db, id, variants);
 
   // Replace only product-wide images; preserve variant-specific images.
   await db

@@ -13,13 +13,14 @@ import { asc, eq, or } from "drizzle-orm";
 import { notFound } from "next/navigation";
 
 import { getDb } from "@/db";
-import { products, productImages, categories } from "@/db/schema";
+import { products, productImages, categories, productVariants } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth/session";
 
 import { updateProduct } from "../../new/actions";
 import CategoryField from "../../new/CategoryField";
 import ProductImageUpload from "../../new/ProductImageUpload";
 import ProductIdentityFields from "../../new/ProductIdentityFields";
+import VariantsEditor from "../../new/VariantsEditor";
 
 export const dynamic = "force-dynamic";
 
@@ -63,6 +64,12 @@ export default async function EditProductPage({
     .from(productImages)
     .where(eq(productImages.productId, id))
     .orderBy(asc(productImages.displayOrder));
+
+  const variantRows = await db
+    .select()
+    .from(productVariants)
+    .where(eq(productVariants.productId, id))
+    .orderBy(asc(productVariants.displayOrder));
 
   const productImagesOnly = images
     .filter((image) => image.variantId === null)
@@ -159,13 +166,15 @@ export default async function EditProductPage({
               </div>
             </div>
 
-            <div className="new-product-variants-empty">
-              <Layers3 size={23} />
-              <div>
-                <h3>No variants added yet</h3>
-                <p>Variant management will be available in the next step.</p>
-              </div>
-            </div>
+            <VariantsEditor
+              initialVariants={variantRows.map((v) => ({
+                id: v.id,
+                name: v.name,
+                packQuantity: v.packQuantity?.toString() ?? "",
+                packUnit: v.packUnit ?? "",
+                retailPrice: v.retailPrice ?? "",
+              }))}
+            />
           </section>
         </div>
 

@@ -7,6 +7,7 @@ import { Heart } from "lucide-react";
 export interface SavedItem { productId: string; variantId: string }
 
 const STORAGE_KEY = "myshop-saved-items";
+export const NO_VARIANT = "no-variant";
 
 interface SavedContextValue {
   items: SavedItem[];
@@ -76,9 +77,9 @@ export function SavedNavLink() {
 /** Add / remove button used on product cards and the product page. */
 export function SaveButton({ productId, variantId, className = "" }: { productId: string; variantId?: string; className?: string }) {
   const { isSaved, toggle, ready } = useSavedItems();
-  if (!variantId) return null;
-  const saved = ready && isSaved(productId, variantId);
-  return <button type="button" className={`save-button ${saved ? "is-saved" : ""} ${className}`} aria-pressed={saved} onClick={() => toggle(productId, variantId)}>
+  const id = variantId ?? NO_VARIANT; // products without variants can still be saved
+  const saved = ready && isSaved(productId, id);
+  return <button type="button" className={`save-button ${saved ? "is-saved" : ""} ${className}`} aria-pressed={saved} onClick={() => toggle(productId, id)}>
     <Heart size={15} fill={saved ? "currentColor" : "none"}/> {saved ? "Saved" : "Save"}
   </button>;
 }
