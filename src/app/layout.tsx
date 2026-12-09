@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import { business } from "@/lib/business";
+import { SavedItemsProvider, SavedNavLink } from "@/components/saved/saved-items";
 
 // @ts-ignore -- Next.js handles CSS side-effect imports.
 import "./globals.css";
@@ -14,11 +15,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en">
     <body>
+    <SavedItemsProvider>
     {/* <div className="announcement">
       <span className="announcement-dot"/> Catalogue preview · Sample listings shown for demonstration
       </div> */}
       <header className="site-header">
-        <div className="header-inner"><a className="brand-lockup" href="/"><span className="brand-logo"><Image src="/images/logo.webp" alt="" width={96} height={96}/></span><span><strong>Apna Pattal</strong><small>Dona Bhandar</small></span></a><nav className="main-nav" aria-label="Main navigation"><a href="/catalogue">Catalogue</a><a href="/#categories">Categories</a><a href="/#about">About</a></nav><a className="header-cta" href="/catalogue">Browse products <span aria-hidden="true">↗</span></a></div></header>{children}<footer className="site-footer" id="about">
+        <div className="header-inner"><a className="brand-lockup" href="/"><span className="brand-logo"><Image src="/images/logo.webp" alt="" width={96} height={96}/></span><span><strong>Apna Pattal</strong><small>Dona Bhandar</small></span></a><nav className="main-nav" aria-label="Main navigation"><a href="/catalogue">Catalogue</a><a href="/#categories">Categories</a><a href="/#about">About</a></nav><div className="header-actions"><SavedNavLink/><a className="header-cta" href="/catalogue">Browse products <span aria-hidden="true">↗</span></a></div></div></header>{children}<footer className="site-footer" id="about">
         <div className="footer-inner">
           <div className="footer-about">
             <div className="brand-lockup footer-brand"><span className="brand-logo"><Image src="/images/logo.webp" alt="" width={96} height={96}/></span><span><strong>Apna Pattal</strong><small>Dona Bhandar, Dhamnod</small></span></div>
@@ -40,5 +42,5 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </div>
         <p className="footer-note">Illustrative listings · Confirm details before ordering</p>
-      </footer></body></html>;
+      </footer></SavedItemsProvider></body></html>;
 }

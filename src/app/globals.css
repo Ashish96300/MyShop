@@ -2098,3 +2098,201 @@ select {
     transition: none !important;
   }
 }
+/* --------------------------------------------------------------------------
+   Saved items
+   -------------------------------------------------------------------------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.saved-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--forest-deep);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.saved-nav-link:hover {
+  background: rgba(23, 77, 54, 0.1);
+}
+
+.saved-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: var(--forest-deep);
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--forest);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.save-button:hover {
+  background: var(--section-alt);
+}
+
+.save-button.is-saved {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #fff;
+}
+
+.card-save {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.detail-save {
+  margin: 12px 0 0 12px;
+  padding: 13px 18px;
+  font-size: 15px;
+}
+
+.saved-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.saved-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.saved-thumb {
+  flex-shrink: 0;
+  width: 96px;
+  height: 96px;
+  border-radius: 6px;
+  background: var(--section-alt);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.saved-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.saved-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.saved-info h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.saved-info p {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.saved-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: #8a3b2e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saved-remove:hover {
+  background: #f5e7e3;
+}
+
+.saved-status {
+  color: var(--muted);
+}
+
+@media (max-width: 620px) {
+  .header-actions {
+    gap: 6px;
+  }
+
+  .saved-nav-text {
+    display: none;
+  }
+
+  .saved-nav-link {
+    padding: 8px;
+  }
+
+  .detail-save {
+    margin: 10px 0 0;
+    width: 100%;
+  }
+
+  .saved-row {
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .saved-thumb {
+    width: 72px;
+    height: 72px;
+  }
+
+  .saved-info h3 {
+    font-size: 16px;
+  }
+
+  .saved-remove span,
+  .saved-remove {
+    font-size: 0;
+    gap: 0;
+    padding: 10px;
+  }
+}
+
+/* Let the long footer shop name wrap instead of widening the page on phones */
+.site-footer .brand-lockup small {
+  white-space: normal;
+}
+
+.site-footer .brand-lockup {
+  min-width: 0;
+}
