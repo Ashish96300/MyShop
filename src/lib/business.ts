@@ -3,7 +3,7 @@ export const business = {
   tagline: "Retail and wholesale product catalogue.",
   whatsappNumber: "919630046817", // Add the verified number in international format, without +.
   // Placeholder contact details shown in the footer. Replace with the real ones.
-  phone: "+91 9926789817 , +91 9630046817",
+  phone: "9926789817",
   address: "Maheswar Chouraha Dhamnod, Dhar, M.P",
   hours: "Sun - Sat, 9:00 AM - 9:30 PM",
   facebookUrl: "https://www.facebook.com/",
