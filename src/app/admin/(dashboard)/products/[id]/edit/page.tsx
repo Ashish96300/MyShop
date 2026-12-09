@@ -169,9 +169,10 @@ export default async function EditProductPage({
             <VariantsEditor
               initialVariants={variantRows.map((v) => ({
                 id: v.id,
-                name: v.name,
+                // Strip the generated " · Pack of N" suffix so only the size/option is editable.
+                size: v.name.replace(/\s*·?\s*Pack of \d+\s*$/i, "").trim(),
                 packQuantity: v.packQuantity?.toString() ?? "",
-                packUnit: v.packUnit ?? "",
+                packUnit: v.packUnit && !/^\d+$/.test(v.packUnit) ? v.packUnit : "pcs",
                 retailPrice: v.retailPrice ?? "",
               }))}
             />

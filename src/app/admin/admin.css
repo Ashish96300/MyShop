@@ -1222,3 +1222,30 @@ body:has(.admin-login-page) {
     width: 100%;
   }
 }
+
+.variant-preview {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+  color: #6b736a;
+}
+
+.variant-preview strong {
+  color: #174d36;
+}
+
+.variant-row {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1fr) auto;
+}
+
+.variant-row .variant-remove {
+  grid-column: 5;
+  grid-row: 1;
+}
+
+@media (max-width: 760px) {
+  .variant-row .variant-remove {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}

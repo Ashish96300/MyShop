@@ -16,31 +16,34 @@ interface ParsedVariant {
 /** Reads the parallel `variant*` fields posted by the VariantsEditor. Fully empty rows are ignored. */
 export function parseVariants(formData: FormData): ParsedVariant[] {
   const ids = formData.getAll("variantId").map(String);
-  const names = formData.getAll("variantName").map((v) => String(v).trim());
+  const sizes = formData.getAll("variantSize").map((v) => String(v).trim());
   const quantities = formData.getAll("variantQuantity").map((v) => String(v).trim());
   const units = formData.getAll("variantUnit").map((v) => String(v).trim());
   const prices = formData.getAll("variantPrice").map((v) => String(v).trim());
   const result: ParsedVariant[] = [];
 
-  names.forEach((name, index) => {
+  sizes.forEach((size, index) => {
     const quantity = quantities[index] ?? "";
     const unit = units[index] ?? "";
     const price = prices[index] ?? "";
-    if (!name && !quantity && !unit && !price) return;
-    if (!name) throw new Error("Every variant needs a name, for example \"8 inch · Pack of 50\".");
+    if (!size && !quantity && !price) return;
+    if (!size && !quantity) throw new Error("Each variant needs a size/option (like \"8 inch\") or a pack quantity.");
 
     let packQuantity: number | null = null;
     if (quantity) {
       packQuantity = Number(quantity);
-      if (!Number.isInteger(packQuantity) || packQuantity <= 0) throw new Error(`Pack quantity for "${name}" must be a whole number above 0.`);
+      if (!Number.isInteger(packQuantity) || packQuantity <= 0) throw new Error(`Pack quantity for "${size || quantity}" must be a whole number above 0.`);
     }
+    // Same format as the seeded products, e.g. "250 ml · Pack of 50".
+    const name = [size, packQuantity ? `Pack of ${packQuantity}` : ""].filter(Boolean).join(" · ");
+    const packUnitValue = packQuantity ? (unit && !/^\d+$/.test(unit) ? unit : "pcs") : null;
     let retailPrice: string | null = null;
     if (price) {
       const n = Number(price);
       if (!Number.isFinite(n) || n < 0) throw new Error(`Price for "${name}" must be 0 or more.`);
       retailPrice = n.toFixed(2);
     }
-    result.push({ id: ids[index]?.trim() ?? "", name, packQuantity, packUnit: unit || null, retailPrice, isActive: true, displayOrder: result.length });
+    result.push({ id: ids[index]?.trim() ?? "", name, packQuantity, packUnit: packUnitValue, retailPrice, isActive: true, displayOrder: result.length });
   });
   return result;
 }

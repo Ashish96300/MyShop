@@ -5,14 +5,16 @@ import { Layers3, Plus, Trash2 } from "lucide-react";
 
 export interface VariantRow {
   id: string;
-  name: string;
+  size: string;
   packQuantity: string;
   packUnit: string;
   retailPrice: string;
 }
 
 let counter = 0;
-const blank = (): VariantRow => ({ id: "", name: "", packQuantity: "", packUnit: "", retailPrice: "" });
+const blank = (): VariantRow => ({ id: "", size: "", packQuantity: "", packUnit: "pcs", retailPrice: "" });
+const UNITS = ["pcs", "sets", "packs", "boxes", "sheets", "rolls", "kg"];
+const preview = (r: VariantRow) => [r.size.trim(), r.packQuantity ? `Pack of ${r.packQuantity}` : ""].filter(Boolean).join(" · ");
 
 export default function VariantsEditor({ initialVariants = [] }: { initialVariants?: VariantRow[] }) {
   const [rows, setRows] = useState<(VariantRow & { key: number })[]>(() => initialVariants.map((v) => ({ ...v, key: counter++ })));
@@ -26,7 +28,7 @@ export default function VariantsEditor({ initialVariants = [] }: { initialVarian
           <Layers3 size={23} />
           <div>
             <h3>No variants added yet</h3>
-            <p>Add sizes or packs, for example "8 inch · Pack of 50". Customers can then pick one and save it.</p>
+            <p>Add a size or pack, for example size "8 inch" with quantity 50. Customers can then pick one and save it.</p>
           </div>
         </div>
       )}
@@ -35,8 +37,8 @@ export default function VariantsEditor({ initialVariants = [] }: { initialVarian
         <div className="variant-row" key={row.key}>
           <input type="hidden" name="variantId" value={row.id} />
           <div className="new-product-field variant-name">
-            <label htmlFor={`vn-${row.key}`}>Variant name {index === 0 && <span>*</span>}</label>
-            <input id={`vn-${row.key}`} name="variantName" value={row.name} onChange={(e) => update(row.key, "name", e.target.value)} placeholder="e.g. 8 inch · Pack of 50" />
+            <label htmlFor={`vn-${row.key}`}>Size / option</label>
+            <input id={`vn-${row.key}`} name="variantSize" value={row.size} onChange={(e) => update(row.key, "size", e.target.value)} placeholder="e.g. 250 ml, 8 inch, Fork" />
           </div>
           <div className="new-product-field">
             <label htmlFor={`vq-${row.key}`}>Pack quantity</label>
@@ -44,13 +46,16 @@ export default function VariantsEditor({ initialVariants = [] }: { initialVarian
           </div>
           <div className="new-product-field">
             <label htmlFor={`vu-${row.key}`}>Unit</label>
-            <input id={`vu-${row.key}`} name="variantUnit" value={row.packUnit} onChange={(e) => update(row.key, "packUnit", e.target.value)} placeholder="pcs" />
+            <select id={`vu-${row.key}`} name="variantUnit" value={row.packUnit} onChange={(e) => update(row.key, "packUnit", e.target.value)}>
+              {UNITS.map((u) => <option key={u} value={u}>{u}</option>)}
+            </select>
           </div>
           <div className="new-product-field">
             <label htmlFor={`vp-${row.key}`}>Price (₹)</label>
             <input id={`vp-${row.key}`} name="variantPrice" type="number" min="0" step="0.01" inputMode="decimal" value={row.retailPrice} onChange={(e) => update(row.key, "retailPrice", e.target.value)} placeholder="Optional" />
           </div>
-          <button type="button" className="variant-remove" onClick={() => setRows((cur) => cur.filter((r) => r.key !== row.key))} aria-label={`Remove variant ${row.name || index + 1}`}>
+          <p className="variant-preview">{preview(row) ? <>Shows as: <strong>{preview(row)}</strong>{row.packQuantity ? ` · ${row.packQuantity} ${row.packUnit} per pack` : ""}</> : "Fill in a size or quantity"}</p>
+          <button type="button" className="variant-remove" onClick={() => setRows((cur) => cur.filter((r) => r.key !== row.key))} aria-label={`Remove variant ${preview(row) || index + 1}`}>
             <Trash2 size={16} />
           </button>
         </div>
